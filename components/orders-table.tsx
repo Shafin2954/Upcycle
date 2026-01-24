@@ -29,8 +29,9 @@ export function OrdersTable({ onDataChange }: OrdersTableProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   useEffect(() => {
+    console.log('[v0] Orders table mounted, fetching orders...')
     fetchOrders()
-  }, [])
+  }, [onDataChange])
 
   const fetchOrders = async () => {
     try {
@@ -43,8 +44,12 @@ export function OrdersTable({ onDataChange }: OrdersTableProps) {
         .select('*')
         .order('created_at', { ascending: false })
 
-      if (error) throw error
+      if (error) {
+        console.error('[v0] Supabase error:', error.message, error.details)
+        throw error
+      }
 
+      console.log('[v0] Orders loaded:', data?.length || 0)
       setOrders(data || [])
     } catch (err) {
       console.error('[v0] Error fetching orders:', err)

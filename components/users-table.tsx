@@ -25,8 +25,9 @@ export function UsersTable({ onDataChange }: UsersTableProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   useEffect(() => {
+    console.log('[v0] Users table mounted, fetching users...')
     fetchUsers()
-  }, [])
+  }, [onDataChange])
 
   const fetchUsers = async () => {
     try {
@@ -39,8 +40,12 @@ export function UsersTable({ onDataChange }: UsersTableProps) {
         .select('*')
         .order('created_at', { ascending: false })
 
-      if (error) throw error
+      if (error) {
+        console.error('[v0] Supabase error:', error.message, error.details)
+        throw error
+      }
 
+      console.log('[v0] Users loaded:', data?.length || 0)
       setUsers(data || [])
     } catch (err) {
       console.error('[v0] Error fetching users:', err)

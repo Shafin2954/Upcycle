@@ -100,6 +100,14 @@ export function Header() {
             >
               About Us
             </a>
+            {user && (
+              <Link
+                href="/my-orders"
+                className="text-sm font-medium text-foreground transition-colors hover:text-secondary"
+              >
+                My Orders
+              </Link>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -186,6 +194,13 @@ export function Header() {
             <div className="border-t border-border pt-4">
               {user ? (
                 <div className="space-y-2">
+                  <Link
+                    href="/my-orders"
+                    className="block text-sm font-medium text-foreground transition-colors hover:text-secondary"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    My Orders
+                  </Link>
                   <p className="text-sm text-muted-foreground">{user.email}</p>
                   <Button
                     variant="outline"

@@ -76,7 +76,7 @@ export default function SignUpPage() {
     <div className="flex min-h-[80vh] items-center justify-center px-4 py-8">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
             <Image
               src="/logo.png"
               alt="Upcycle Khaddo Logo"

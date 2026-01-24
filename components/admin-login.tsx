@@ -34,59 +34,59 @@ export function AdminLogin({ onAuthSuccess }: AdminLoginProps) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md">
+    <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4">
+      <Card className="w-full max-w-md border-slate-700 bg-slate-800">
         <div className="space-y-6 p-8">
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-foreground">Admin Dashboard</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
+            <p className="mt-2 text-sm text-slate-400">
               Enter your credentials to access the admin panel
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Email
+              <label className="block text-sm font-medium text-slate-200 mb-2">
+                Username
               </label>
               <Input
                 type="text"
-                placeholder="admin54"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
+                className="border-slate-600 bg-slate-700 text-white placeholder-slate-400"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
+              <label className="block text-sm font-medium text-slate-200 mb-2">
                 Password
               </label>
               <Input
                 type="password"
-                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isLoading}
+                className="border-slate-600 bg-slate-700 text-white placeholder-slate-400"
               />
             </div>
 
             {error && (
-              <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
                 {error}
               </div>
             )}
 
             <Button
               type="submit"
-              className="w-full"
+              className="w-full bg-primary hover:bg-primary/90"
               disabled={isLoading}
             >
               {isLoading ? 'Loading...' : 'Sign In'}
             </Button>
           </form>
 
-          <div className="border-t border-border pt-6 text-center">
+          <div className="border-t border-slate-700 pt-6 text-center">
             <Link
               href="/"
               className="text-sm text-primary hover:text-secondary transition-colors"
