@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card } from '@/components/ui/card'
+import { createClient } from '@/lib/supabase/client'
 
 interface AdminLoginProps {
   onAuthSuccess: () => void
@@ -23,13 +24,26 @@ export function AdminLogin({ onAuthSuccess }: AdminLoginProps) {
     setError('')
     setIsLoading(true)
 
-    // Simple prototype authentication - both fields must be "admin54"
-    if (email === 'admin54' && password === 'admin54') {
+    const supabase = createClient()
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password })
+    if (signInError) {
+      setError(signInError.message)
       setIsLoading(false)
+      return
+    }
+
+    // The database enforces this too: see scripts/004_admin_only_access.sql
+    const { data: admin } = await supabase
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', data.user.id)
+      .maybeSingle()
+
+    setIsLoading(false)
+    if (admin) {
       onAuthSuccess()
     } else {
-      setError('Invalid credentials. Both email and password must be "admin54"')
-      setIsLoading(false)
+      setError('This account is not an admin.')
     }
   }
 
@@ -47,10 +61,10 @@ export function AdminLogin({ onAuthSuccess }: AdminLoginProps) {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-200 mb-2">
-                Username
+                Email
               </label>
               <Input
-                type="text"
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}

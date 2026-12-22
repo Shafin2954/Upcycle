@@ -1,30 +1,39 @@
-# Upcycle Khaddo website
+# Upcycle Khaddo
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+A shop website for a food-waste project in Bangladesh: surplus produce, sorted and sold as vegetable packs, snacks and powders. Visitors can browse, fill a cart, order, and see their past orders. An admin page lists users and orders.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/shafin2954s-projects/v0-upcycle-23)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/c8hkS50ziTq)
+**Live:** https://v0-upcycle-23.vercel.app
 
-## Overview
+![The home page](docs/screenshot.webp)
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+Built with Next.js, Tailwind and Supabase, started in [v0](https://v0.app/chat/c8hkS50ziTq). Changes made in v0 are pushed here, and Vercel deploys from this repo.
 
-## Deployment
+## Run it
 
-Your project is live at:
+```bash
+pnpm install
+```
 
-**[https://vercel.com/shafin2954s-projects/v0-upcycle-23](https://vercel.com/shafin2954s-projects/v0-upcycle-23)**
+```bash
+pnpm dev
+```
 
-## Build your app
+Needs a Supabase project and a `.env.local` file:
 
-Continue building your app on:
+```env
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+```
 
-**[https://v0.app/chat/c8hkS50ziTq](https://v0.app/chat/c8hkS50ziTq)**
+## Database
 
-## How It Works
+Run the files in `scripts/` in order in the Supabase SQL editor. **Do not skip `004_admin_only_access.sql`:** `003` lets anyone read every order and profile, and `004` closes that.
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+To make someone an admin, have them sign up on the site, then run:
+
+```sql
+INSERT INTO public.admins (user_id)
+SELECT id FROM auth.users WHERE email = 'you@example.com';
+```
+
+They can then sign in at `/dashboard`.
